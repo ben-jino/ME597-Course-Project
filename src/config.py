@@ -58,6 +58,8 @@ class Config:
     device: str = "auto"            # auto, cuda, mps or cpu
     amp: bool = True                # half precision; only used on NVIDIA GPUs
     notes: str = ""                 # free text saved with the run
+    resume: str = ""                # path to a stopped run folder to continue it
+                                    # (its saved settings are used; other flags are ignored)
 
     def to_dict(self) -> dict:
         return asdict(self)

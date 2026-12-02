@@ -121,6 +121,19 @@ set `RUN_TEST = True` in notebook section 8, or run:
 python -c "from src.train import evaluate_split; print(evaluate_split('runs/<run_name>', 'test'))"
 ```
 
+## Long runs and stopped runs
+
+- Start long runs from the macOS **Terminal app** (or Windows Command Prompt), not the terminal inside
+  VS Code: closing or reopening a VS Code window ends whatever runs in its terminal.
+- On a Mac, `caffeinate -i` in front of the command stops idle sleep. Keep the lid open: closing it
+  still sleeps the Mac and pauses training.
+- After every epoch the run saves `runs/<run_name>/last.pth`. If a run stops, continue it with
+  ```bash
+  python -m src.train --resume runs/<run_name>
+  ```
+  It reuses the run's own settings and folder and carries on from the last finished epoch. Runs started
+  before this option existed continue from `best.pth` instead (the optimizer's running averages restart).
+
 ## Troubleshooting
 
 - **Out of memory:** lower `--batch_size` to 32 or 16.

@@ -3,11 +3,13 @@
 Command line (Mac or Windows, from the project folder):
     python -m src.train --model efficientnet_b0 --epochs 15
     python -m src.train --subset_fraction 0.05 --epochs 2     # 5-minute smoke test
+    python -m src.train --resume runs/<run_name>              # continue a stopped run
 
 Each run writes to runs/<run_name>/:
     config.json          every setting used
     history.csv          loss / accuracy / macro F1 per epoch
     best.pth             weights from the epoch with the best validation macro F1
+    last.pth             full checkpoint of the latest epoch, for --resume (deleted when the run ends)
     val_predictions.npz  labels and class probabilities on the validation set
     metrics.json         final validation metrics, baseline, timing, unknown threshold
 and adds one row to runs/experiments.csv.
@@ -17,6 +19,7 @@ from __future__ import annotations
 import contextlib
 import json
 import math
+import os
 import random
 import time
 from datetime import datetime
@@ -81,12 +84,18 @@ def _autocast(enabled: bool):
     return contextlib.nullcontext()
 
 
-def _cosine_with_warmup(optimizer, warmup_steps: int, total_steps: int, floor: float = 0.01):
+def _cosine_with_warmup(optimizer, warmup_steps: int, total_steps: int, floor: float = 0.01,
+                        start_step: int = 0):
+    """Linear warm-up, then cosine decay. start_step > 0 starts part-way (used when resuming)."""
     def factor(step):
         if step < warmup_steps:
             return (step + 1) / max(1, warmup_steps)
         progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
         return floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * min(1.0, progress)))
+    if start_step > 0:
+        for group in optimizer.param_groups:
+            group.setdefault("initial_lr", group["lr"])
+        return torch.optim.lr_scheduler.LambdaLR(optimizer, factor, last_epoch=start_step - 1)
     return torch.optim.lr_scheduler.LambdaLR(optimizer, factor)
 
 
@@ -146,8 +155,18 @@ def train_one_epoch(model, loader, device, criterion, optimizer, scheduler, scal
 
 # ------------------------------------------------------------------ full training run
 def fit(cfg: Config, data: DataBundle | None = None, log=print) -> Path:
-    """Train with the settings in cfg. Returns the run folder."""
+    """Train with the settings in cfg. Returns the run folder.
+
+    With cfg.resume = "runs/<run_name>", continues that run instead of starting a new one.
+    """
     cfg = Config(**cfg.to_dict())  # copy, so the caller's cfg (and its run_name) is not changed
+    resume_dir = Path(cfg.resume).expanduser() if cfg.resume else None
+    if resume_dir is not None:
+        if not (resume_dir / "config.json").exists():
+            raise FileNotFoundError(f"Cannot resume: no config.json in {resume_dir}")
+        cfg = Config.load(resume_dir / "config.json")  # the run's own settings
+        cfg.resume = str(resume_dir)
+        cfg.run_dir, cfg.run_name = str(resume_dir.parent), resume_dir.name
     cfg.validate()
     set_seed(cfg.seed)
     device = get_device(cfg.device)
@@ -184,23 +203,64 @@ def fit(cfg: Config, data: DataBundle | None = None, log=print) -> Path:
         phases = [(cfg.head_epochs, True), (cfg.epochs - cfg.head_epochs, False)]
 
     scaler = _grad_scaler(use_amp)
-    history, best_f1, best_epoch, epoch, stale = [], -1.0, 0, 0, 0
+    history, best_f1, best_epoch, start_epoch, stale = [], -1.0, 0, 0, 0
+    prev_seconds = 0.0
+    resume_state = None  # full checkpoint (weights + optimizer + schedule) if one exists
+
+    if resume_dir is not None:
+        if (run / "last.pth").exists():
+            resume_state = torch.load(run / "last.pth", map_location=device, weights_only=False)
+            src = resume_state
+            log(f"Resuming exactly from the end of epoch {src['epoch']} (last.pth)")
+        elif (run / "best.pth").exists():
+            src = torch.load(run / "best.pth", map_location=device, weights_only=False)
+            log(f"No last.pth (run started before resume support): continuing from best.pth "
+                f"(epoch {src['epoch']}). The learning-rate schedule continues where it was; "
+                "the optimizer's running averages restart.")
+        else:
+            raise FileNotFoundError(f"Cannot resume: no last.pth or best.pth in {run}")
+        model.load_state_dict(src["model"])
+        start_epoch = int(src["epoch"])
+        best_f1 = float(src.get("best_f1", src.get("val_macro_f1", -1.0)))
+        best_epoch = int(src.get("best_epoch", src["epoch"]))
+        stale = int(src.get("stale", 0))
+        if (run / "history.csv").exists():
+            history = pd.read_csv(run / "history.csv").to_dict("records")[:start_epoch]
+            prev_seconds = float(sum(r.get("seconds", 0) for r in history))
+        if start_epoch >= cfg.epochs:
+            log(f"Run already has {start_epoch} of {cfg.epochs} epochs; only the final evaluation runs.")
+
     t_start = time.perf_counter()
     stopped_early = False
+    steps_per_epoch = len(data.loaders["train"])
+    epoch = start_epoch
+    phase_start = 0
 
     for phase_epochs, frozen in phases:
+        phase_end = phase_start + phase_epochs
+        if start_epoch >= phase_end:  # phase already finished before the resume
+            phase_start = phase_end
+            continue
         set_backbone_trainable(model, not frozen)
-        lr = cfg.lr
-        optimizer = torch.optim.AdamW(param_groups(model, lr, cfg.head_lr_mult, cfg.weight_decay))
-        steps = phase_epochs * len(data.loaders["train"])
-        warm = min(cfg.warmup_epochs * len(data.loaders["train"]), steps // 2)
-        scheduler = _cosine_with_warmup(optimizer, warm, steps)
-        stale = 0  # early stopping restarts when a new phase begins
-        log(f"Phase: {phase_epochs} epochs, backbone {'frozen' if frozen else 'trainable'} "
+        optimizer = torch.optim.AdamW(param_groups(model, cfg.lr, cfg.head_lr_mult, cfg.weight_decay))
+        steps = phase_epochs * steps_per_epoch
+        warm = min(cfg.warmup_epochs * steps_per_epoch, steps // 2)
+        done_steps = max(0, start_epoch - phase_start) * steps_per_epoch
+        if done_steps and resume_state is not None and resume_state.get("phase_start") == phase_start:
+            scheduler = _cosine_with_warmup(optimizer, warm, steps)
+            optimizer.load_state_dict(resume_state["optimizer"])
+            scheduler.load_state_dict(resume_state["scheduler"])
+            if resume_state.get("scaler"):
+                scaler.load_state_dict(resume_state["scaler"])
+        else:
+            scheduler = _cosine_with_warmup(optimizer, warm, steps, start_step=done_steps)
+        if done_steps == 0:
+            stale = 0  # early stopping restarts when a new phase begins
+        log(f"Phase: epochs {max(phase_start, start_epoch) + 1} to {phase_end}, backbone "
+            f"{'frozen' if frozen else 'trainable'} "
             f"({count_params(model, trainable_only=True) / 1e6:.2f} M trainable)")
 
-        for _ in range(phase_epochs):
-            epoch += 1
+        for epoch in range(max(phase_start, start_epoch) + 1, phase_end + 1):
             t0 = time.perf_counter()
             tr_loss, tr_acc = train_one_epoch(model, data.loaders["train"], device, criterion,
                                               optimizer, scheduler, scaler, use_amp, frozen,
@@ -223,6 +283,13 @@ def fit(cfg: Config, data: DataBundle | None = None, log=print) -> Path:
                             "epoch": epoch, "val_macro_f1": best_f1}, run / "best.pth")
             else:
                 stale += 1
+            # Full checkpoint every epoch, so a stopped run can continue exactly (--resume)
+            tmp = run / "last.pth.tmp"
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(),
+                        "epoch": epoch, "phase_start": phase_start, "best_f1": best_f1,
+                        "best_epoch": best_epoch, "stale": stale}, tmp)
+            os.replace(tmp, run / "last.pth")
             log(f"epoch {epoch:2d} | train loss {tr_loss:.3f} acc {tr_acc:.3f} | "
                 f"val loss {ev['loss']:.3f} top-1 {m['top1']:.3f} top-5 {m['top5']:.3f} "
                 f"macro F1 {m['macro_f1']:.3f}{'  * best' if improved else ''} | "
@@ -234,8 +301,9 @@ def fit(cfg: Config, data: DataBundle | None = None, log=print) -> Path:
                 break
         if stopped_early:
             break
+        phase_start = phase_end
 
-    train_minutes = (time.perf_counter() - t_start) / 60
+    train_minutes = (prev_seconds + time.perf_counter() - t_start) / 60
 
     # Final validation with the best weights
     ckpt = torch.load(run / "best.pth", map_location=device, weights_only=False)
@@ -259,6 +327,7 @@ def fit(cfg: Config, data: DataBundle | None = None, log=print) -> Path:
     }
     (run / "metrics.json").write_text(json.dumps(results, indent=2))
     append_experiment_row(cfg, results)
+    (run / "last.pth").unlink(missing_ok=True)  # finished: the resume checkpoint is no longer needed
     log(f"Done in {train_minutes:.1f} min. Best epoch {best_epoch}: val top-1 {m['top1']:.3f}, "
         f"top-5 {m['top5']:.3f}, macro F1 {m['macro_f1']:.3f}. Saved to {run}")
     return run
