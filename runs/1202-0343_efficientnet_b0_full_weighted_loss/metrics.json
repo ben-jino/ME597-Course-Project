@@ -1,0 +1,24 @@
+{
+  "run_name": "1202-0343_efficientnet_b0_full_weighted_loss",
+  "best_epoch": 2,
+  "epochs_run": 2,
+  "val": {
+    "top1": 0.3419811320754717,
+    "top5": 0.5778301886792453,
+    "macro_f1": 0.2042356681476147,
+    "weighted_f1": 0.31683453481819185,
+    "macro_precision": 0.20650899237322937,
+    "macro_recall": 0.237356500710118,
+    "n": 424
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.06839622641509434,
+    "macro_f1": 0.001255248236159806
+  },
+  "unknown_threshold": 0.08448152244091034,
+  "params": 4138210,
+  "train_minutes": 1.2171427125,
+  "ms_per_image_eval": 3.948654875000014,
+  "device": "mps (Apple GPU)"
+}

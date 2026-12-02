@@ -1,0 +1,103 @@
+class_id,name,crop,train,val,test
+1,"rice leaf roller",Rice,669,111,335
+2,"rice leaf caterpillar",Rice,292,48,147
+3,"paddy stem maggot",Rice,156,26,79
+4,"asiatic rice borer",Rice,631,106,316
+5,"yellow rice borer",Rice,302,50,152
+6,"rice gall midge",Rice,303,51,152
+7,"Rice Stemfly",Rice,221,37,111
+8,"brown plant hopper",Rice,500,83,251
+9,"white backed plant hopper",Rice,535,90,268
+10,"small brown plant hopper",Rice,331,56,166
+11,"rice water weevil",Rice,513,86,257
+12,"rice leafhopper",Rice,242,40,122
+13,"grain spreader thrips",Rice,103,18,52
+14,"rice shell pest",Rice,245,41,123
+15,"grub",Corn,516,86,258
+16,"mole cricket",Corn,989,165,495
+17,"wireworm",Corn,532,88,267
+18,"white margined moth",Corn,88,14,45
+19,"black cutworm",Corn,512,85,257
+20,"large cutworm",Corn,294,49,148
+21,"yellow cutworm",Corn,287,48,144
+22,"red spider",Corn,317,53,159
+23,"corn borer",Corn,1018,170,510
+24,"army worm",Corn,642,107,322
+25,"aphids",Corn,2456,409,1229
+26,"Potosiabre vitarsis",Corn,339,56,170
+27,"peach borer",Corn,414,69,208
+28,"english grain aphid",Wheat,392,65,197
+29,"green bug",Wheat,195,32,98
+30,"bird cherry-oataphid",Wheat,424,71,213
+31,"wheat blossom midge",Wheat,291,48,146
+32,"penthaleus major",Wheat,139,24,70
+33,"longlegged spider mite",Wheat,147,24,74
+34,"wheat phloeothrips",Wheat,175,29,88
+35,"wheat sawfly",Wheat,203,34,102
+36,"cerodonta denticornis",Wheat,82,13,42
+37,"beet fly",Beet,62,10,32
+38,"flea beetle",Beet,473,79,237
+39,"cabbage army worm",Beet,513,85,257
+40,"beet army worm",Beet,962,160,482
+41,"Beet spot flies",Beet,179,30,90
+42,"meadow moth",Beet,162,27,81
+43,"beet weevil",Beet,184,31,93
+44,"sericaorient alismots chulsky",Beet,114,19,58
+45,"alfalfa weevil",Alfalfa,314,52,158
+46,"flax budworm",Alfalfa,639,107,320
+47,"alfalfa plant bug",Alfalfa,393,66,197
+48,"tarnished plant bug",Alfalfa,492,82,246
+49,"Locustoidea",Alfalfa,836,139,419
+50,"lytta polita",Alfalfa,392,65,197
+51,"legume blister beetle",Alfalfa,845,141,423
+52,"blister beetle",Alfalfa,1138,189,570
+53,"therioaphis maculata Buckton",Alfalfa,156,26,78
+54,"odontothrips loti",Alfalfa,106,17,54
+55,"Thrips",Alfalfa,527,88,264
+56,"alfalfa seed chalcid",Alfalfa,111,18,56
+57,"Pieris canidia",Alfalfa,281,47,141
+58,"Apolygus lucorum",Vitis,228,38,115
+59,"Limacodidae",Vitis,840,139,421
+60,"Viteus vitifoliae",Vitis,212,35,107
+61,"Colomerus vitis",Vitis,105,18,53
+62,"Brevipoalpus lewisi McGregor",Vitis,47,8,24
+63,"oides decempunctata",Vitis,169,29,85
+64,"Polyphagotars onemus latus",Vitis,50,8,26
+65,"Pseudococcus comstocki Kuwana",Vitis,184,30,93
+66,"parathrene regalis",Vitis,84,14,42
+67,"Ampelophaga",Vitis,458,76,230
+68,"Lycorma delicatula",Vitis,3186,530,1594
+69,"Xylotrechus",Vitis,690,115,345
+70,"Cicadella viridis",Vitis,767,128,384
+71,"Miridae",Vitis,3048,508,1525
+72,"Trialeurodes vaporariorum",Vitis,415,69,208
+73,"Erythroneura apicalis",Vitis,42,7,22
+74,"Papilio xuthus",Citrus,269,45,135
+75,"Panonchus citri McGregor",Citrus,231,38,116
+76,"Phyllocoptes oleiverus ashmead",Citrus,103,17,52
+77,"Icerya purchasi Maskell",Citrus,433,72,217
+78,"Unaspis yanonensis",Citrus,251,42,126
+79,"Ceroplastes rubens",Citrus,154,26,78
+80,"Chrysomphalus aonidum",Citrus,135,22,68
+81,"Parlatoria zizyphus Lucus",Citrus,44,7,23
+82,"Nipaecoccus vastalor",Citrus,59,10,30
+83,"Aleurocanthus spiniferus",Citrus,414,68,208
+84,"Tetradacus c Bactrocera minax",Citrus,232,39,117
+85,"Dacus dorsalis(Hendel)",Citrus,263,44,132
+86,"Bactrocera tsuneonis",Citrus,100,17,51
+87,"Prodenia litura",Citrus,782,130,392
+88,"Adristyrannus",Citrus,186,31,94
+89,"Phyllocnistis citrella Stainton",Citrus,242,40,122
+90,"Toxoptera citricidus",Citrus,113,19,57
+91,"Toxoptera aurantii",Citrus,135,23,68
+92,"Aphis citricola Vander Goot",Citrus,210,35,106
+93,"Scirtothrips dorsalis Hood",Mango,484,80,243
+94,"Dasineura sp",Mango,303,50,152
+95,"Lawana imitata Melichar",Mango,346,58,174
+96,"Salurnis marginella Guerr",Mango,292,48,147
+97,"Deporaus marginatus Pascoe",Mango,126,21,63
+98,"Chlumetia transversa",Mango,183,30,92
+99,"Mango flat beak leafhopper",Mango,55,10,28
+100,"Rhytidodera bowrinii white",Mango,333,55,167
+101,"Sternochetus frigidus",Mango,274,46,138
+102,"Cicadellidae",Mango,3444,573,1723

@@ -1,0 +1,21 @@
+# Dataset (3 GB): every teammate downloads and extracts it locally
+# (both spellings: Mac and Windows treat data/ and Data/ as the same folder)
+data/*
+Data/*
+!data/README.md
+!Data/README.md
+
+# Large training outputs. Small result files (csv, json, png) stay in git so the
+# team can compare runs.
+runs/**/*.pth
+runs/**/*.npz
+
+# Python and editors
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.gradio/

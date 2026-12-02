@@ -1,0 +1,2 @@
+timestamp,run_name,model,pretrained,drop_rate,finetune,head_epochs,epochs,patience,batch_size,lr,head_lr_mult,weight_decay,warmup_epochs,label_smoothing,img_size,augment,imbalance,subset_fraction,num_workers,seed,device,amp,notes,best_epoch,epochs_run,params_M,val_top1,val_top5,val_macro_f1,train_minutes,ms_per_image
+2026-12-02 03:44,1202-0343_efficientnet_b0_full_weighted_loss,efficientnet_b0,True,0.2,full,2,2,4,64,0.0003,10.0,0.05,1,0.1,224,standard,weighted_loss,0.05,-1,0,mps (Apple GPU),True,smoke test,2,2,4.14,0.342,0.5778,0.2042,1.2,3.95

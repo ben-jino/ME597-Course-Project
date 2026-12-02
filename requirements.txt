@@ -1,0 +1,16 @@
+# Mac: `pip install -r requirements.txt` is all you need (the Apple GPU works out of the box).
+# Windows with an NVIDIA GPU: install torch and torchvision FIRST with the command from
+#   https://pytorch.org/get-started/locally/  (choose Pip, Python, and a CUDA version)
+# then run `pip install -r requirements.txt`. Without that step pip installs the CPU-only build.
+torch>=2.3
+torchvision>=0.18
+timm>=1.0
+numpy
+pandas
+scikit-learn
+matplotlib
+pillow
+tqdm
+ipykernel
+ipywidgets
+gradio>=4
