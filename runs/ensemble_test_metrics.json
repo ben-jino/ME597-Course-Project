@@ -1,0 +1,22 @@
+{
+  "top1": 0.7532605331800698,
+  "top5": 0.9275387948185154,
+  "macro_f1": 0.68938083606855,
+  "weighted_f1": 0.7521590871611955,
+  "macro_precision": 0.6908743822233242,
+  "macro_recall": 0.6914250808368314,
+  "n": 22619,
+  "top1_ci95": [
+    0.7478226269950042,
+    0.7588321764887926
+  ],
+  "macro_f1_ci95": [
+    0.6793120630313283,
+    0.6968114288224586
+  ],
+  "members": [
+    "1203-2201_convnext_tiny_full_weighted_loss",
+    "1203-0249_efficientnet_b0_full_weighted_loss",
+    "1203-1237_efficientnet_b0_full_weighted_loss_strong"
+  ]
+}
