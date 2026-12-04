@@ -1,0 +1,2 @@
+timestamp,run_name,epochs_run,best_epoch,val_mAP50,val_mAP50_95,test_mAP50,test_mAP50_95,test_precision,test_recall,ms_per_image,model,imgsz,epochs,fraction,device,train_minutes,notes
+2026-12-04 16:31,1204-0706_yolo11n_640px,30,29,0.93967,0.5861,0.9443959763195499,0.5888800187597404,0.9249956802354976,0.8963588404570153,31.741118571879362,yolo11n.pt,640,30,1.0,mps,132.7,insect detector

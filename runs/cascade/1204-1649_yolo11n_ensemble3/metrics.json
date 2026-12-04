@@ -1,0 +1,113 @@
+{
+  "run_name": "1204-1649_yolo11n_ensemble3",
+  "detector": "/Users/benjamin/Documents/Github/ME597-Course-Project/runs/detect/1204-0706_yolo11n_640px/weights/best.pt",
+  "classifiers": [
+    "1203-2201_convnext_tiny_full_weighted_loss",
+    "1203-0249_efficientnet_b0_full_weighted_loss",
+    "1203-1237_efficientnet_b0_full_weighted_loss_strong"
+  ],
+  "split": "test",
+  "settings": {
+    "conf": 0.25,
+    "iou": 0.5,
+    "margin": 0.15,
+    "crop": "square",
+    "imgsz": 640,
+    "limit": 0
+  },
+  "groups": {
+    "unseen": "copy in the classification test split: never used to train or choose (honest score)",
+    "val_copy": "copy in the classification validation split: used to choose settings",
+    "train_copy": "copy in the classification training split: the classifier trained on it",
+    "no_copy": "no identical classification photo found",
+    "all": "every photo"
+  },
+  "metrics": {
+    "unseen": {
+      "photos": 936,
+      "insects": 1078,
+      "predicted_boxes": 1127,
+      "found_recall": 0.9332,
+      "box_precision": 0.8926,
+      "species_acc_of_found": 0.7833,
+      "species_top5_of_found": 0.9483,
+      "e2e_recall": 0.731,
+      "e2e_precision": 0.6992,
+      "e2e_f1": 0.7147,
+      "oracle_species_acc": 0.7746,
+      "e2e_f1_ci95": [
+        0.6777865774502386,
+        0.7514030444025934
+      ]
+    },
+    "val_copy": {
+      "photos": 290,
+      "insects": 323,
+      "predicted_boxes": 334,
+      "found_recall": 0.9505,
+      "box_precision": 0.9192,
+      "species_acc_of_found": 0.8664,
+      "species_top5_of_found": 0.9609,
+      "e2e_recall": 0.8235,
+      "e2e_precision": 0.7964,
+      "e2e_f1": 0.8097,
+      "oracle_species_acc": 0.8483,
+      "e2e_f1_ci95": [
+        0.7474216435277156,
+        0.8658253800288964
+      ]
+    },
+    "train_copy": {
+      "photos": 2123,
+      "insects": 2533,
+      "predicted_boxes": 2539,
+      "found_recall": 0.9159,
+      "box_precision": 0.9137,
+      "species_acc_of_found": 0.9319,
+      "species_top5_of_found": 0.9841,
+      "e2e_recall": 0.8535,
+      "e2e_precision": 0.8515,
+      "e2e_f1": 0.8525,
+      "oracle_species_acc": 0.9151,
+      "e2e_f1_ci95": [
+        0.8281894467896023,
+        0.8773072777322877
+      ]
+    },
+    "no_copy": {
+      "photos": 449,
+      "insects": 510,
+      "predicted_boxes": 506,
+      "found_recall": 0.8863,
+      "box_precision": 0.8933,
+      "species_acc_of_found": 0.2367,
+      "species_top5_of_found": 0.5664,
+      "e2e_recall": 0.2098,
+      "e2e_precision": 0.2115,
+      "e2e_f1": 0.2106,
+      "oracle_species_acc": 0.2373,
+      "e2e_f1_ci95": [
+        0.17303736869888534,
+        0.24778761061946902
+      ]
+    },
+    "all": {
+      "photos": 3798,
+      "insects": 4444,
+      "predicted_boxes": 4506,
+      "found_recall": 0.9192,
+      "box_precision": 0.9066,
+      "species_acc_of_found": 0.8135,
+      "species_top5_of_found": 0.9273,
+      "e2e_recall": 0.7477,
+      "e2e_precision": 0.7375,
+      "e2e_f1": 0.7426,
+      "oracle_species_acc": 0.7984,
+      "e2e_f1_ci95": [
+        0.7259433550555555,
+        0.7600903904206867
+      ]
+    }
+  },
+  "minutes": 3.3
+}

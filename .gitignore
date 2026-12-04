@@ -10,7 +10,9 @@ Data/*
 # - last.pth is a temporary resume checkpoint, deleted when a run ends
 runs/**/last.pth
 runs/**/last.pth.tmp
-# - ConvNeXt weights (~110 MB) are over GitHub's 100 MB file limit: share them by Drive
+# - ConvNeXt's best.pth (106.5 MiB) is over GitHub's 100 MiB file limit, so a push with it is
+#   rejected. Commit best_fp16.pth instead (python scripts/shrink_weights.py runs/<run>, 53 MiB);
+#   the code loads it automatically when best.pth is missing.
 runs/*convnext*/best.pth
 # - YOLO's resume checkpoint (best.pt is committed)
 runs/detect/**/last.pt

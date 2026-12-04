@@ -13,7 +13,7 @@ from .config import Config, PROJECT_ROOT
 from .data import build_transforms
 from .explain import grad_cam, overlay
 from .models import build_model
-from .train import get_device
+from .train import get_device, load_best
 
 
 @dataclass
@@ -35,9 +35,9 @@ def latest_run(run_root: str | Path = PROJECT_ROOT / "runs", best_by: str = "val
     if csv.exists():
         df = pd.read_csv(csv)
         for name in df.sort_values(best_by, ascending=False)["run_name"]:
-            if (run_root / name / "best.pth").exists():
+            if any((run_root / name / f).exists() for f in ("best.pth", "best_fp16.pth")):
                 return run_root / name
-    runs = sorted(run_root.glob("*/best.pth"), key=lambda p: p.stat().st_mtime)
+    runs = sorted(run_root.glob("*/best*.pth"), key=lambda p: p.stat().st_mtime)
     if not runs:
         raise FileNotFoundError(f"No trained runs in {run_root}. Train a model first.")
     return runs[-1].parent
@@ -48,7 +48,7 @@ def load_run(run_dir: str | Path | None = None, device: str = "auto") -> LoadedR
     cfg = Config.load(run_dir / "config.json")
     dev = get_device(device)
     model, data_config = build_model(cfg, pretrained=False)
-    ckpt = torch.load(run_dir / "best.pth", map_location=dev, weights_only=False)
+    ckpt = load_best(run_dir, dev)  # best.pth, or the half-size best_fp16.pth
     model.load_state_dict(ckpt["model"])
     model.to(dev).eval()
     tf = build_transforms(cfg.img_size, cfg.augment, False, data_config["mean"], data_config["std"])

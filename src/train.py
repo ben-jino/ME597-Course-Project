@@ -9,6 +9,7 @@ Each run writes to runs/<run_name>/:
     config.json          every setting used
     history.csv          loss / accuracy / macro F1 per epoch
     best.pth             weights from the epoch with the best validation macro F1
+                         (best_fp16.pth: optional half-size copy, scripts/shrink_weights.py)
     last.pth             full checkpoint of the latest epoch, for --resume (deleted when the run ends)
     val_predictions.npz  labels and class probabilities on the validation set
     metrics.json         final validation metrics, baseline, timing, unknown threshold
@@ -53,6 +54,23 @@ def get_device(preference: str = "auto") -> torch.device:
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+
+def best_weights_path(run_dir: str | Path) -> Path:
+    """best.pth, or else best_fp16.pth: the half-size copy from scripts/shrink_weights.py that fits
+    on GitHub (ConvNeXt's full best.pth is over the 100 MiB limit)."""
+    run_dir = Path(run_dir)
+    for name in ("best.pth", "best_fp16.pth"):
+        if (run_dir / name).exists():
+            return run_dir / name
+    raise FileNotFoundError(f"No best.pth or best_fp16.pth in {run_dir}")
+
+
+def load_best(run_dir: str | Path, device) -> dict:
+    """Checkpoint dict of a finished run, with the weights as 32-bit floats whichever file held them."""
+    ckpt = torch.load(best_weights_path(run_dir), map_location=device, weights_only=False)
+    ckpt["model"] = {k: v.float() if v.is_floating_point() else v for k, v in ckpt["model"].items()}
+    return ckpt
 
 
 def describe_device(device: torch.device) -> str:
@@ -375,7 +393,7 @@ def evaluate_split(run_dir: str | Path, split: str = "test", device: str = "auto
     cfg = Config.load(run_dir / "config.json")
     dev = get_device(device)
     model, data_config = build_model(cfg, pretrained=False)
-    ckpt = torch.load(run_dir / "best.pth", map_location=dev, weights_only=False)
+    ckpt = load_best(run_dir, dev)
     model.load_state_dict(ckpt["model"])
     model.to(dev)
     cfg_eval = Config(**{**cfg.to_dict(), "subset_fraction": 1.0})

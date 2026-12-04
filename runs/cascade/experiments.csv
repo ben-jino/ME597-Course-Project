@@ -1,0 +1,3 @@
+timestamp,run_name,detector,classifiers,split,photos,group,found_recall,species_acc_of_found,e2e_recall,e2e_precision,e2e_f1,oracle_species_acc,e2e_f1_all_photos,conf,margin,crop,minutes,notes
+2026-12-04 16:48,1204-1648_yolo11n_convnext_tiny_100img,1204-0706_yolo11n_640px,1203-2201_convnext_tiny_full_weighted_loss,test,100,unseen,0.9118,0.8387,0.7647,0.7879,0.7761,0.8529,0.785,0.25,0.15,square,0.1,
+2026-12-04 16:52,1204-1649_yolo11n_ensemble3,1204-0706_yolo11n_640px,1203-2201_convnext_tiny_full_weighted_loss;1203-0249_efficientnet_b0_full_weighted_loss;1203-1237_efficientnet_b0_full_weighted_loss_strong,test,3798,unseen,0.9332,0.7833,0.731,0.6992,0.7147,0.7746,0.7426,0.25,0.15,square,3.3,3-model ensemble

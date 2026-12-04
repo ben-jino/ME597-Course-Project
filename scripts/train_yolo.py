@@ -156,11 +156,11 @@ def main():
     t0 = time.perf_counter()
 
     if args.test_only:
-        run_dir = Path(args.test_only)
+        run_dir = Path(args.test_only).resolve()  # absolute, or Ultralytics nests the output folder
         data = local_yaml(Path(args.data), run_dir)
         train_minutes = None
     elif args.resume:
-        run_dir = Path(args.resume)
+        run_dir = Path(args.resume).resolve()
         last = run_dir / "weights" / "last.pt"
         if not last.exists():
             sys.exit(f"Cannot resume: no {last}")
@@ -197,6 +197,8 @@ def main():
 
     saved = run_args(run_dir)  # an existing run keeps its own settings
     for key in ("model", "imgsz", "epochs", "fraction"):
+        if key == "model" and str(saved.get(key, "")).endswith("last.pt"):
+            continue  # a resumed run's args.yaml points at its own checkpoint, not the starting model
         if key in saved and (args.resume or args.test_only):
             setattr(args, key, saved[key])
     best = run_dir / "weights" / "best.pt"

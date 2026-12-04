@@ -1,0 +1,117 @@
+image,group,kind,box,detector_conf,true_class,found,iou,cascade_pred,cascade_prob,cascade_right,oracle_pred,oracle_right
+IP087000421.jpg,train_copy,true insect,"[35, 227, 785, 404]",0.785,Prodenia litura,1,0.844,Prodenia litura,0.849,1,Prodenia litura,1
+IP100000382.jpg,unseen,true insect,"[124, 71, 514, 461]",0.444,Rhytidodera bowrinii white,1,0.775,Rhytidodera bowrinii white,0.869,1,Rhytidodera bowrinii white,1
+IP068001807.jpg,train_copy,true insect,"[87, 59, 481, 433]",0.743,Lycorma delicatula,1,0.872,Lycorma delicatula,0.699,1,Lycorma delicatula,1
+IP049001264.jpg,no_copy,true insect,"[86, 67, 160, 145]",0.399,Locustoidea,1,0.853,Apolygus lucorum,0.786,0,Apolygus lucorum,0
+IP048000062.jpg,train_copy,true insect,"[111, 93, 322, 482]",0.642,tarnished plant bug,1,0.73,tarnished plant bug,0.817,1,tarnished plant bug,1
+IP087000970.jpg,unseen,true insect,"[11, 23, 588, 367]",0.882,Prodenia litura,1,0.866,yellow cutworm,0.488,0,yellow cutworm,0
+IP102000206.jpg,val_copy,true insect,"[297, 66, 612, 339]",0.66,Cicadellidae,1,0.76,Cicadellidae,0.673,1,Cicadellidae,1
+IP016000004.jpg,unseen,true insect,"[63, 24, 415, 282]",0.86,wireworm,1,0.931,wireworm,0.861,1,wireworm,1
+IP021000079.jpg,unseen,true insect,"[258, 235, 549, 426]",0.64,red spider,1,0.808,red spider,0.86,1,red spider,1
+IP088000125.jpg,train_copy,true insect,"[114, 252, 1352, 876]",0.755,Adristyrannus,1,0.906,Adristyrannus,0.879,1,Adristyrannus,1
+IP032000054.jpg,train_copy,true insect,"[202, 134, 439, 272]",0.387,penthaleus major,1,0.801,penthaleus major,0.949,1,penthaleus major,1
+IP036000101.jpg,train_copy,true insect,"[16, 12, 97, 82]",0.531,cerodonta denticornis,1,0.706,cerodonta denticornis,0.923,1,cerodonta denticornis,1
+IP052000352.jpg,val_copy,true insect,"[24, 63, 409, 287]",0.547,blister beetle,1,0.82,blister beetle,0.791,1,blister beetle,1
+IP071003363.jpg,train_copy,true insect,"[114, 68, 400, 334]",0.712,Miridae,1,0.686,Miridae,0.612,1,Miridae,1
+IP102003070.jpg,train_copy,extra box,"[316, 97, 552, 362]",0.478,,,,Cicadellidae,0.711,0,,
+IP102003070.jpg,train_copy,true insect,"[270, 76, 638, 422]",,Cicadellidae,0,,,,0,Cicadellidae,1
+IP000000633.jpg,val_copy,true insect,"[41, 94, 276, 141]",0.71,rice leaf roller,1,0.918,rice leaf roller,0.752,1,rice leaf roller,1
+IP102000247.jpg,unseen,true insect,"[103, 40, 403, 243]",0.83,Cicadellidae,1,0.932,Cicadellidae,0.656,1,Cicadellidae,1
+IP089000241.jpg,unseen,true insect,"[84, 117, 778, 379]",0.734,Phyllocnistis citrella Stainton,1,0.699,flax budworm,0.162,0,flax budworm,0
+IP016000451.jpg,unseen,true insect,"[7, 24, 297, 117]",0.718,wireworm,1,0.827,wireworm,0.431,1,wireworm,1
+IP102003383.jpg,val_copy,true insect,"[8, 7, 288, 179]",0.861,Cicadellidae,1,0.945,Cicadellidae,0.69,1,Cicadellidae,1
+IP023000610.jpg,train_copy,true insect,"[41, 91, 527, 732]",0.841,army worm,1,0.818,army worm,0.862,1,army worm,1
+IP024001495.jpg,val_copy,true insect,"[69, 46, 404, 275]",0.785,aphids,1,0.85,aphids,0.658,1,aphids,1
+IP095000343.jpg,train_copy,true insect,"[4, 15, 312, 202]",0.888,Lawana imitata Melichar,1,0.952,Lawana imitata Melichar,0.85,1,Lawana imitata Melichar,1
+IP037000091.jpg,unseen,true insect,"[121, 280, 658, 893]",0.719,beet fly,1,0.507,beet fly,0.736,1,beet fly,1
+IP102003374.jpg,train_copy,true insect,"[16, 30, 283, 311]",0.829,Cicadellidae,1,0.892,Cicadellidae,0.665,1,Cicadellidae,1
+IP071003998.jpg,train_copy,extra box,"[249, 150, 574, 489]",0.502,,,,Miridae,0.734,0,,
+IP071003998.jpg,train_copy,true insect,"[159, 48, 627, 536]",,Miridae,0,,,,0,Miridae,1
+IP049000673.jpg,no_copy,true insect,"[196, 73, 409, 271]",0.427,Locustoidea,1,0.719,Miridae,0.667,0,Miridae,0
+IP068003354.jpg,train_copy,true insect,"[145, 131, 504, 482]",0.803,Lycorma delicatula,1,0.703,Lycorma delicatula,0.714,1,Lycorma delicatula,1
+IP070001195.jpg,val_copy,extra box,"[220, 27, 379, 138]",0.823,,,,Cicadella viridis,0.813,0,,
+IP070001195.jpg,val_copy,true insect,"[83, 32, 191, 152]",0.83,Cicadella viridis,1,0.934,Cicadella viridis,0.825,1,Cicadella viridis,1
+IP102003537.jpg,train_copy,true insect,"[78, 73, 340, 437]",0.803,Cicadellidae,1,0.845,Cicadellidae,0.71,1,Cicadellidae,1
+IP102003456.jpg,unseen,true insect,"[20, 26, 469, 366]",0.809,Cicadellidae,1,0.963,Cicadellidae,0.707,1,Cicadellidae,1
+IP101000133.jpg,train_copy,true insect,"[93, 68, 571, 308]",0.777,Sternochetus frigidus,1,0.861,Sternochetus frigidus,0.858,1,Sternochetus frigidus,1
+IP013000237.jpg,train_copy,true insect,"[17, 14, 251, 178]",0.836,rice shell pest,1,0.831,rice shell pest,0.933,1,rice shell pest,1
+IP040000547.jpg,train_copy,true insect,"[39, 56, 258, 189]",0.8,beet army worm,1,0.935,beet army worm,0.744,1,beet army worm,1
+IP071000437.jpg,unseen,true insect,"[43, 179, 500, 758]",0.603,Miridae,1,0.803,Miridae,0.735,1,Miridae,1
+IP057000268.jpg,no_copy,true insect,"[4, 94, 685, 394]",0.815,Pieris canidia,1,0.686,alfalfa weevil,0.853,0,alfalfa weevil,0
+IP035000010.jpg,unseen,true insect,"[76, 99, 481, 240]",0.766,wheat sawfly,1,0.853,wheat sawfly,0.937,1,wheat sawfly,1
+IP016000452.jpg,train_copy,true insect,"[112, 229, 450, 351]",0.7,wireworm,1,0.72,wireworm,0.89,1,wireworm,1
+IP048000279.jpg,train_copy,true insect,"[111, 94, 406, 237]",0.706,tarnished plant bug,1,0.85,tarnished plant bug,0.623,1,tarnished plant bug,1
+IP023000558.jpg,train_copy,true insect,"[55, 70, 306, 236]",0.817,army worm,1,0.883,army worm,0.814,1,army worm,1
+IP098000234.jpg,no_copy,true insect,"[45, 19, 223, 208]",0.817,Chlumetia transversa,1,0.81,Chlumetia transversa,0.855,1,Chlumetia transversa,1
+IP082000085.jpg,no_copy,extra box,"[86, 36, 139, 91]",0.575,,,,Trialeurodes vaporariorum,0.48,0,,
+IP082000085.jpg,no_copy,extra box,"[146, 95, 228, 150]",0.545,,,,Pseudococcus comstocki Kuwana,0.674,0,,
+IP082000085.jpg,no_copy,extra box,"[73, 84, 119, 126]",0.518,,,,Pseudococcus comstocki Kuwana,0.401,0,,
+IP082000085.jpg,no_copy,extra box,"[133, 65, 186, 104]",0.398,,,,Nipaecoccus vastalor,0.382,0,,
+IP082000085.jpg,no_copy,true insect,"[44, 29, 226, 153]",,Nipaecoccus vastalor,0,,,,0,Pseudococcus comstocki Kuwana,0
+IP069000222.jpg,train_copy,true insect,"[70, 143, 753, 546]",0.497,Xylotrechus,1,0.925,Xylotrechus,0.868,1,Xylotrechus,1
+IP001000325.jpg,train_copy,true insect,"[381, 517, 1285, 1093]",0.724,rice leaf caterpillar,1,0.72,rice leaf caterpillar,0.833,1,rice leaf caterpillar,1
+IP001000325.jpg,train_copy,true insect,"[199, 366, 652, 596]",,rice leaf caterpillar,0,,,,0,rice leaf caterpillar,1
+IP003000575.jpg,train_copy,true insect,"[22, 57, 300, 203]",0.753,asiatic rice borer,1,0.747,asiatic rice borer,0.935,1,asiatic rice borer,1
+IP097000197.jpg,no_copy,true insect,"[47, 38, 192, 143]",0.31,Deporaus marginatus Pascoe,1,0.53,Deporaus marginatus Pascoe,0.827,1,Deporaus marginatus Pascoe,1
+IP072000629.jpg,no_copy,true insect,"[6, 12, 138, 184]",0.726,Trialeurodes vaporariorum,1,0.852,Scirtothrips dorsalis Hood,0.325,0,Scirtothrips dorsalis Hood,0
+IP048000056.jpg,train_copy,true insect,"[100, 168, 527, 507]",0.692,tarnished plant bug,1,0.862,tarnished plant bug,0.844,1,tarnished plant bug,1
+IP024002011.jpg,train_copy,true insect,"[114, 76, 690, 707]",0.68,aphids,1,0.841,aphids,0.926,1,aphids,1
+IP015001161.jpg,unseen,true insect,"[74, 33, 408, 235]",0.754,mole cricket,1,0.797,mole cricket,0.788,1,mole cricket,1
+IP102002960.jpg,val_copy,true insect,"[22, 25, 433, 264]",0.856,Cicadellidae,1,0.9,Cicadellidae,0.705,1,Cicadellidae,1
+IP077000269.jpg,train_copy,true insect,"[84, 210, 547, 429]",0.724,Icerya purchasi Maskell,1,0.792,Icerya purchasi Maskell,0.852,1,Icerya purchasi Maskell,1
+IP014000315.jpg,unseen,extra box,"[0, 39, 585, 361]",0.753,,,,grub,0.875,0,,
+IP014000315.jpg,unseen,true insect,"[43, 44, 337, 330]",,grub,0,,,,0,grub,1
+IP014000315.jpg,unseen,true insect,"[250, 97, 660, 349]",,grub,0,,,,0,grub,1
+IP018000754.jpg,unseen,true insect,"[75, 51, 206, 183]",0.875,black cutworm,1,0.91,white margined moth,0.509,0,white margined moth,0
+IP015000548.jpg,train_copy,true insect,"[16, 121, 800, 511]",0.691,mole cricket,1,0.796,mole cricket,0.825,1,mole cricket,1
+IP055000825.jpg,no_copy,true insect,"[26, 61, 263, 163]",0.759,Thrips,1,0.762,Scirtothrips dorsalis Hood,0.916,0,Scirtothrips dorsalis Hood,0
+IP022000921.jpg,train_copy,true insect,"[18, 169, 617, 370]",0.711,corn borer,1,0.813,corn borer,0.816,1,corn borer,1
+IP102001487.jpg,unseen,true insect,"[51, 82, 463, 347]",0.605,Cicadellidae,1,0.704,Cicadellidae,0.612,1,Cicadellidae,1
+IP004000042.jpg,train_copy,true insect,"[11, 54, 397, 285]",0.855,yellow rice borer,1,0.952,yellow rice borer,0.848,1,yellow rice borer,1
+IP014000077.jpg,train_copy,true insect,"[71, 62, 550, 314]",0.793,grub,1,0.853,grub,0.88,1,grub,1
+IP015000245.jpg,train_copy,true insect,"[76, 70, 696, 474]",0.735,mole cricket,1,0.792,mole cricket,0.83,1,mole cricket,1
+IP051001111.jpg,train_copy,true insect,"[30, 41, 220, 239]",0.608,legume blister beetle,1,0.778,legume blister beetle,0.843,1,legume blister beetle,1
+IP052000122.jpg,unseen,true insect,"[678, 530, 2128, 1449]",0.641,blister beetle,1,0.787,lytta polita,0.737,0,lytta polita,0
+IP050000385.jpg,train_copy,true insect,"[19, 30, 177, 143]",0.578,lytta polita,1,0.75,lytta polita,0.887,1,lytta polita,1
+IP097000126.jpg,train_copy,true insect,"[9, 37, 298, 199]",0.525,Deporaus marginatus Pascoe,1,0.748,Deporaus marginatus Pascoe,0.891,1,Deporaus marginatus Pascoe,1
+IP050000512.jpg,no_copy,true insect,"[56, 81, 238, 167]",0.508,lytta polita,1,0.742,lytta polita,0.87,1,lytta polita,1
+IP046000051.jpg,unseen,true insect,"[117, 271, 359, 793]",,flax budworm,0,,,,0,flax budworm,1
+IP046001013.jpg,no_copy,true insect,"[88, 50, 375, 158]",0.836,flax budworm,1,0.909,beet army worm,0.862,0,beet army worm,0
+IP071003705.jpg,unseen,true insect,"[84, 86, 525, 744]",0.538,Miridae,1,0.666,Miridae,0.613,1,Miridae,1
+IP022000275.jpg,unseen,true insect,"[50, 63, 313, 219]",0.693,corn borer,1,0.797,corn borer,0.824,1,corn borer,1
+IP091000149.jpg,train_copy,extra box,"[210, 36, 445, 233]",0.32,,,,Toxoptera aurantii,0.874,0,,
+IP091000149.jpg,train_copy,true insect,"[90, 9, 526, 256]",0.253,Toxoptera aurantii,1,0.629,Toxoptera aurantii,0.897,1,Toxoptera aurantii,1
+IP071001313.jpg,unseen,true insect,"[56, 74, 429, 323]",0.642,Miridae,1,0.812,Miridae,0.654,1,Miridae,1
+IP044000119.jpg,train_copy,true insect,"[211, 178, 710, 432]",0.489,sericaorient alismots chulsky,1,0.915,sericaorient alismots chulsky,0.93,1,sericaorient alismots chulsky,1
+IP102004710.jpg,unseen,true insect,"[61, 213, 673, 499]",0.818,Cicadellidae,1,0.835,Cicadellidae,0.644,1,Cicadellidae,1
+IP052000546.jpg,train_copy,true insect,"[128, 418, 453, 587]",0.466,blister beetle,1,0.804,blister beetle,0.843,1,blister beetle,1
+IP032000157.jpg,train_copy,true insect,"[270, 177, 577, 331]",0.355,penthaleus major,1,0.754,penthaleus major,0.947,1,penthaleus major,1
+IP025000167.jpg,train_copy,true insect,"[194, 172, 473, 402]",0.58,Potosiabre vitarsis,1,0.687,Potosiabre vitarsis,0.857,1,Potosiabre vitarsis,1
+IP024001420.jpg,unseen,true insect,"[48, 15, 277, 151]",0.535,aphids,1,0.728,aphids,0.851,1,aphids,1
+IP024001420.jpg,unseen,true insect,"[226, 79, 455, 194]",0.439,aphids,1,0.809,aphids,0.779,1,aphids,1
+IP024001420.jpg,unseen,true insect,"[160, 202, 383, 314]",0.491,aphids,1,0.676,aphids,0.844,1,aphids,1
+IP102005023.jpg,unseen,true insect,"[109, 38, 328, 273]",0.665,Cicadellidae,1,0.635,Cicadellidae,0.694,1,Cicadellidae,1
+IP015001587.jpg,train_copy,true insect,"[40, 36, 219, 187]",0.795,mole cricket,1,0.812,mole cricket,0.833,1,mole cricket,1
+IP022000862.jpg,train_copy,true insect,"[47, 71, 297, 144]",0.726,corn borer,1,0.908,corn borer,0.856,1,corn borer,1
+IP024003012.jpg,unseen,extra box,"[0, 116, 204, 208]",0.444,,,,aphids,0.774,0,,
+IP024003012.jpg,unseen,true insect,"[131, 47, 293, 147]",0.601,aphids,1,0.903,aphids,0.801,1,aphids,1
+IP003000174.jpg,train_copy,true insect,"[5, 27, 299, 198]",0.885,asiatic rice borer,1,0.94,asiatic rice borer,0.834,1,asiatic rice borer,1
+IP102002877.jpg,unseen,true insect,"[35, 6, 415, 294]",0.876,Cicadellidae,1,0.846,Cicadellidae,0.693,1,Cicadellidae,1
+IP022000205.jpg,train_copy,true insect,"[223, 104, 592, 461]",0.786,corn borer,1,0.901,corn borer,0.783,1,corn borer,1
+IP022001115.jpg,unseen,true insect,"[82, 54, 573, 598]",0.847,corn borer,1,0.764,corn borer,0.901,1,corn borer,1
+IP037000098.jpg,train_copy,true insect,"[2, 28, 236, 169]",0.723,beet fly,1,0.98,beet fly,0.539,1,beet fly,1
+IP071002378.jpg,unseen,true insect,"[85, 83, 439, 462]",0.505,Miridae,1,0.868,Miridae,0.684,1,Miridae,1
+IP038000226.jpg,train_copy,true insect,"[122, 101, 371, 252]",0.654,flea beetle,1,0.861,flea beetle,0.853,1,flea beetle,1
+IP070001167.jpg,train_copy,true insect,"[217, 149, 741, 644]",0.801,Cicadella viridis,1,0.907,Cicadella viridis,0.796,1,Cicadella viridis,1
+IP050000194.jpg,unseen,true insect,"[141, 113, 344, 386]",0.396,lytta polita,1,0.578,legume blister beetle,0.407,0,legume blister beetle,0
+IP085000293.jpg,unseen,true insect,"[69, 21, 319, 219]",0.624,Dacus dorsalis(Hendel),1,0.888,Dacus dorsalis(Hendel),0.877,1,Dacus dorsalis(Hendel),1
+IP057000416.jpg,no_copy,true insect,"[24, 24, 190, 189]",0.636,Pieris canidia,1,0.84,Deporaus marginatus Pascoe,0.774,0,Deporaus marginatus Pascoe,0
+IP102002631.jpg,train_copy,true insect,"[30, 38, 316, 211]",0.825,Cicadellidae,1,0.796,Cicadellidae,0.687,1,Cicadellidae,1
+IP040000028.jpg,unseen,true insect,"[34, 66, 515, 221]",0.797,beet army worm,1,0.831,beet army worm,0.64,1,beet army worm,1
+IP040000261.jpg,train_copy,true insect,"[25, 59, 345, 194]",0.807,beet army worm,1,0.827,Prodenia litura,0.339,0,beet army worm,1
+IP021000104.jpg,train_copy,true insect,"[83, 54, 401, 315]",0.73,red spider,1,0.93,red spider,0.862,1,red spider,1
+IP055000646.jpg,no_copy,true insect,"[12, 106, 293, 193]",0.654,Thrips,1,0.774,wheat phloeothrips,0.903,0,wheat phloeothrips,0
+IP024000379.jpg,train_copy,true insect,"[111, 84, 245, 248]",0.447,aphids,1,0.831,aphids,0.738,1,aphids,1
+IP024000379.jpg,train_copy,true insect,"[115, 247, 256, 386]",0.324,aphids,1,0.555,aphids,0.663,1,aphids,1
+IP024000379.jpg,train_copy,true insect,"[58, 383, 186, 487]",,aphids,0,,,,0,english grain aphid,0
+IP102003319.jpg,unseen,true insect,"[21, 33, 216, 253]",0.836,Cicadellidae,1,0.889,Cicadellidae,0.714,1,Cicadellidae,1
