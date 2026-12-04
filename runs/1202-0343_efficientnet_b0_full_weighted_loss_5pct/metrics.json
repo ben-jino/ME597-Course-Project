@@ -1,5 +1,5 @@
 {
-  "run_name": "1202-0343_efficientnet_b0_full_weighted_loss",
+  "run_name": "1202-0343_efficientnet_b0_full_weighted_loss_5pct",
   "best_epoch": 2,
   "epochs_run": 2,
   "val": {

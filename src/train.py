@@ -100,8 +100,20 @@ def _cosine_with_warmup(optimizer, warmup_steps: int, total_steps: int, floor: f
 
 
 def make_run_name(cfg: Config) -> str:
-    stamp = datetime.now().strftime("%m%d-%H%M")
-    return cfg.run_name or f"{stamp}_{cfg.model}_{cfg.finetune}_{cfg.imbalance}"
+    """e.g. 1203-1530_convnext_tiny_full_weighted_loss. Settings that differ from the defaults
+    are appended (strong, scratch, 288px, 30pct) so run folders are easy to tell apart."""
+    if cfg.run_name:
+        return cfg.run_name
+    parts = [datetime.now().strftime("%m%d-%H%M"), cfg.model, cfg.finetune, cfg.imbalance]
+    if cfg.augment != "standard":
+        parts.append(cfg.augment)
+    if not cfg.pretrained and cfg.model != "small_cnn":
+        parts.append("scratch")
+    if cfg.img_size != 224:
+        parts.append(f"{cfg.img_size}px")
+    if cfg.subset_fraction < 1:
+        parts.append(f"{round(cfg.subset_fraction * 100)}pct")
+    return "_".join(parts)
 
 
 # ------------------------------------------------------------------ one pass over data

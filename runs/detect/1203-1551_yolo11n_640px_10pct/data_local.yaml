@@ -1,0 +1,7 @@
+# IP102 detection subset in YOLO format, made by scripts/voc_to_yolo.py
+path: /Users/benjamin/Documents/Github/ME597-Course-Project/Data/ip102_yolo
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: insect

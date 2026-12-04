@@ -5,10 +5,15 @@ Data/*
 !data/README.md
 !Data/README.md
 
-# Large training outputs. Small result files (csv, json, png) stay in git so the
-# team can compare runs.
-runs/**/*.pth
-runs/**/*.npz
+# Training outputs: best.pth (weights) and *.npz (predictions) ARE committed so teammates
+# can use a run. Two exceptions:
+# - last.pth is a temporary resume checkpoint, deleted when a run ends
+runs/**/last.pth
+runs/**/last.pth.tmp
+# - ConvNeXt weights (~110 MB) are over GitHub's 100 MB file limit: share them by Drive
+runs/*convnext*/best.pth
+# - YOLO's resume checkpoint (best.pt is committed)
+runs/detect/**/last.pt
 
 # Python and editors
 .venv/
@@ -19,3 +24,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .gradio/
+
+# Pretrained YOLO starting weights that Ultralytics downloads into the project folder (re-downloaded automatically)
+/yolo*.pt

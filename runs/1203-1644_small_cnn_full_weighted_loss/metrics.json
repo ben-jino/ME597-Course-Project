@@ -1,0 +1,24 @@
+{
+  "run_name": "1203-1644_small_cnn_full_weighted_loss",
+  "best_epoch": 30,
+  "epochs_run": 30,
+  "val": {
+    "top1": 0.4320724560468833,
+    "top5": 0.7056473095364945,
+    "macro_f1": 0.33997957924478606,
+    "weighted_f1": 0.4202189214411428,
+    "macro_precision": 0.3457777806888481,
+    "macro_recall": 0.3627550092260451,
+    "n": 7508
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.07631859350026639,
+    "macro_f1": 0.0013903346266114416
+  },
+  "unknown_threshold": 0.08584772646427156,
+  "params": 415110,
+  "train_minutes": 44.289730030550004,
+  "ms_per_image_eval": 0.9082697789024694,
+  "device": "mps (Apple GPU)"
+}

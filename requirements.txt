@@ -14,3 +14,6 @@ tqdm
 ipykernel
 ipywidgets
 gradio>=4
+huggingface_hub<1.0; python_version < "3.10"   # gradio 4 (the newest for Python 3.9) needs it
+pydantic<2.11; python_version < "3.10"   # same reason: newer pydantic breaks gradio 4 page loading
+ultralytics>=8.3   # detection only (scripts/train_yolo.py)

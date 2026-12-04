@@ -1,7 +1,7 @@
 {
   "data_root": "/Users/benjamin/Documents/Github/ME597-Course-Project/data/ip102_v1.1",
   "run_dir": "/Users/benjamin/Documents/Github/ME597-Course-Project/runs",
-  "run_name": "1202-0343_efficientnet_b0_full_weighted_loss",
+  "run_name": "1202-0343_efficientnet_b0_full_weighted_loss_5pct",
   "model": "efficientnet_b0",
   "pretrained": true,
   "drop_rate": 0.2,

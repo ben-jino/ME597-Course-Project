@@ -3,6 +3,7 @@ predictions, the true label, and a Grad-CAM heatmap of where the network looked.
 
     python app/gradio_app.py                       # best run in runs/experiments.csv
     python app/gradio_app.py --run runs/<name>     # a specific run
+    python app/gradio_app.py --device cpu          # leave the GPU free while a run trains
 Then open the address it prints (http://127.0.0.1:7860) in a browser.
 """
 from __future__ import annotations
@@ -23,8 +24,8 @@ from src.dataset_index import (BAD_FILES_LIST, CROP_NAMES, class_to_crop,  # noq
 from src.predict import explain, load_run, predict  # noqa: E402
 
 
-def build_app(run_dir=None, split="val"):
-    run = load_run(run_dir)
+def build_app(run_dir=None, split="val", device="auto"):
+    run = load_run(run_dir, device=device)
     idx = load_split_index(run.cfg.data_root, exclude=read_exclude_list(BAD_FILES_LIST))
     samples = idx.samples[split]
     names = run.class_names
@@ -82,5 +83,6 @@ if __name__ == "__main__":
     ap.add_argument("--run", default=None, help="run folder; default = best in runs/experiments.csv")
     ap.add_argument("--split", default="val", choices=["val", "test"])
     ap.add_argument("--share", action="store_true", help="public link, e.g. for a teammate")
+    ap.add_argument("--device", default="auto", help="cpu leaves the GPU free while a run trains")
     args = ap.parse_args()
-    build_app(args.run, args.split).launch(share=args.share)
+    build_app(args.run, args.split, args.device).launch(share=args.share)
