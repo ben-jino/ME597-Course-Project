@@ -1,0 +1,24 @@
+{
+  "run_name": "baseline",
+  "best_epoch": 5,
+  "epochs_run": 6,
+  "val": {
+    "top1": 0.5601039636127355,
+    "top5": 0.8070175438596491,
+    "macro_f1": 0.4493991416961377,
+    "weighted_f1": 0.5580278004554112,
+    "macro_precision": 0.4610036061679633,
+    "macro_recall": 0.45571114544939456,
+    "n": 1539
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.07472384665367121,
+    "macro_f1": 0.0013633022737510965
+  },
+  "unknown_threshold": 0.18201110363006595,
+  "params": 4138210,
+  "train_minutes": 12.755049614583333,
+  "ms_per_image_eval": 3.7352396848603124,
+  "device": "mps (Apple GPU)"
+}

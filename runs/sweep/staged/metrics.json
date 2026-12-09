@@ -1,0 +1,24 @@
+{
+  "run_name": "staged",
+  "best_epoch": 6,
+  "epochs_run": 6,
+  "val": {
+    "top1": 0.5737491877842755,
+    "top5": 0.8031189083820662,
+    "macro_f1": 0.4770912492088386,
+    "weighted_f1": 0.571922375757681,
+    "macro_precision": 0.4985299881956985,
+    "macro_recall": 0.4858019493378323,
+    "n": 1539
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.07472384665367121,
+    "macro_f1": 0.0013633022737510965
+  },
+  "unknown_threshold": 0.19198142141103755,
+  "params": 4138210,
+  "train_minutes": 11.572274119450002,
+  "ms_per_image_eval": 5.365681503573717,
+  "device": "mps (Apple GPU)"
+}

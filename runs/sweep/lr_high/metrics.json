@@ -1,0 +1,24 @@
+{
+  "run_name": "lr_high",
+  "best_epoch": 5,
+  "epochs_run": 6,
+  "val": {
+    "top1": 0.5601039636127355,
+    "top5": 0.8083170890188434,
+    "macro_f1": 0.4637608493752369,
+    "weighted_f1": 0.5598577290457228,
+    "macro_precision": 0.4780081160914301,
+    "macro_recall": 0.46755824726996204,
+    "n": 1539
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.07472384665367121,
+    "macro_f1": 0.0013633022737510965
+  },
+  "unknown_threshold": 0.1970308266580105,
+  "params": 4138210,
+  "train_minutes": 13.95578263055,
+  "ms_per_image_eval": 4.451625162443088,
+  "device": "mps (Apple GPU)"
+}

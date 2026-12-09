@@ -1,0 +1,24 @@
+{
+  "run_name": "balanced_sampler",
+  "best_epoch": 5,
+  "epochs_run": 6,
+  "val": {
+    "top1": 0.5269655620532814,
+    "top5": 0.7907732293697206,
+    "macro_f1": 0.4372749994206493,
+    "weighted_f1": 0.5302363936961297,
+    "macro_precision": 0.44712508629120323,
+    "macro_recall": 0.4526214505126217,
+    "n": 1539
+  },
+  "majority_baseline_val": {
+    "class": 101,
+    "top1": 0.07472384665367121,
+    "macro_f1": 0.0013633022737510965
+  },
+  "unknown_threshold": 0.1888586878776551,
+  "params": 4138210,
+  "train_minutes": 14.064979415983334,
+  "ms_per_image_eval": 3.7205172189734146,
+  "device": "mps (Apple GPU)"
+}
